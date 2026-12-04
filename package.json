@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "test": "vitest run"
+    "test": "node --env-file=.env.local ./node_modules/vitest/vitest.mjs run"
   },
   "dependencies": {
     "chart.js": "^4.4.7",

@@ -42,6 +42,6 @@ describe('pages exist', () => {
 
   it('add page contains all form fields', async () => {
     const html = await (await fetch(BASE + '/products/add')).text();
-    for (const name of ['brand', 'model', 'price', 'description']) expect(html).toContain(`name="${name}"`);
+    for (const name of ['brand', 'model', 'price', 'description', 'image']) expect(html).toContain(`name="${name}"`);
   });
 });

@@ -16,7 +16,9 @@ try {
     fields: [
       { name: 'brand', type: 'text', required: true },
       { name: 'model', type: 'text', required: true },
-      { name: 'price', type: 'number', required: true },
+      // Price presence is enforced by the API validator; keeping the field optional
+      // in PocketBase allows a legitimate zero-priced item.
+      { name: 'price', type: 'number', required: false },
       { name: 'description', type: 'text' },
     ],
   });
@@ -24,14 +26,24 @@ try {
 }
 
 const collection = await pb.collections.getOne('products');
-if (!collection.fields.some(field => field.name === 'image')) {
-  await pb.collections.update(collection.id, {
-    fields: [...collection.fields, {
-      name: 'image', type: 'file', maxSelect: 1, maxSize: 5 * 1024 * 1024,
-      mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-    }],
+let fields = [...collection.fields];
+let schemaChanged = false;
+if (fields.find(field => field.name === 'price')?.required) {
+  fields = fields.map(field => field.name === 'price' ? { ...field, required: false } : field);
+  schemaChanged = true;
+}
+if (!fields.some(field => field.name === 'image')) {
+  fields.push({
+    name: 'image', type: 'file', maxSelect: 1, maxSize: 5 * 1024 * 1024,
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
   });
-  console.log('Product image field added');
+  schemaChanged = true;
+}
+if (schemaChanged) {
+  await pb.collections.update(collection.id, {
+    fields,
+  });
+  console.log('Product collection schema updated');
 }
 
 const laptops = [

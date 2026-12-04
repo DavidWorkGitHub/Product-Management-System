@@ -10,7 +10,7 @@ export default function BrandLineChart({ counts }) {
         <XAxis dataKey="brand" />
         <YAxis allowDecimals={false} />
         <Tooltip />
-        <Line type="monotone" dataKey="quantity" stroke="#16a34a" strokeWidth={2} />
+        <Line type="monotone" dataKey="quantity" stroke="#16a34a" strokeWidth={3} dot={{ r: 4 }} isAnimationActive={false} />
       </LineChart>
     </ResponsiveContainer>
   );

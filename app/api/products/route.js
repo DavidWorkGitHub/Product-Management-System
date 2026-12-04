@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { revalidateTag } from 'next/cache';
 import { getPb, readProduct } from '@/lib/pb';
+import { getCachedProducts } from '@/lib/products';
 
 export async function GET() {
   try {
-    const items = await getPb().collection('products').getFullList({ sort: 'brand,model' });
+    const items = await getCachedProducts();
     return NextResponse.json(items);
   } catch (e) {
     return NextResponse.json({ error: 'Could not load products' }, { status: 500 });

@@ -17,12 +17,12 @@ export default async function Home() {
           <li>{text.feature4}</li>
         </ul>
         <div className="actions">
-          <Link className="btn" href="/products">View products</Link>
-          <Link className="btn secondary" href="/products/add">Add a product</Link>
+          <Link className="btn" href="/products">{text.viewProducts}</Link>
+          <Link className="btn secondary" href="/products/add">{text.addProduct}</Link>
         </div>
       </section>
       {/* Handy for the demo and screenshots: shows where the text came from */}
-      <p data-testid="text-source"><span className="badge">Text source: {source}</span></p>
+      <p data-testid="text-source"><span className="badge">{`Text source: ${source}`}</span></p>
     </>
   );
 }
