@@ -1,11 +1,16 @@
 import Charts from '@/components/Charts';
-import { BASE_URL } from '@/lib/pb';
+import { getCachedProducts } from '@/lib/products';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminPage() {
-  const res = await fetch(`${BASE_URL}/api/products`, { cache: 'no-store' });
-  const products = res.ok ? await res.json() : [];
+  let products = [];
+  let loadError = false;
+  try {
+    products = await getCachedProducts();
+  } catch {
+    loadError = true;
+  }
 
   // Count laptops per brand
   const counts = {};
@@ -15,7 +20,11 @@ export default async function AdminPage() {
     <>
       <h1>Admin: Stock by Brand</h1>
       <p>Total products: {products.length}</p>
-      <Charts counts={counts} />
+      {loadError ? (
+        <p role="alert">Could not load stock data. Check that PocketBase is running and try again.</p>
+      ) : (
+        <Charts counts={counts} />
+      )}
     </>
   );
 }
